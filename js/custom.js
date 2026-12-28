@@ -466,21 +466,22 @@ $(document).ready(function(){
 	
     function encodeTopic(code) {
 	switch(code) {
-	case 'csed': return 'CS Education';
-	case 'biometrics': return 'Biometrics';
-	case 'hase': return 'Human Aspects';
-	case 'workshop': return 'Workshop';
-	case 'talk': return 'Invited Talk';
-	case 'dissertations': return 'Dissertation';
-	case 'proglang': return 'Programming Languages';
-	case 'tool': return 'Tool';
-	case 'agile': return 'Agile Methods';
-	    case 'gsd': return 'Global Software Development';
-	case 'socialmedia': return 'Social Media';
-case 'poster': return 'Poster';
-	case 'panel': return 'Panel';
-	case 'accessibility': return 'Accessibility';
-	default: return 'Other';
+		case 'csed': return 'CS Education';
+		case 'biometrics': return 'Biometrics';
+		case 'hase': return 'Human Aspects';
+		case 'workshop': return 'Workshop';
+		case 'talk': return 'Invited Talk';
+		case 'dissertations': return 'Dissertation';
+		case 'proglang': return 'Programming Languages';
+		case 'tool': return 'Tool';
+		case 'agile': return 'Agile Methods';
+		case 'gsd': return 'Global Software Development';
+		case 'socialmedia': return 'Social Media';
+		case 'poster': return 'Poster';
+		case 'panel': return 'Panel';
+		case 'accessibility': return 'Accessibility';
+		case 'AI': return 'AI';
+		default: return 'Other';
 	}
     }
 
@@ -495,11 +496,12 @@ case 'poster': return 'Poster';
 	case 'proglang': return 'label-primary';
 	case 'tool': return 'label-danger';
 	case 'agile': return 'label-info';
-        case 'gsd': return 'label-danger';
+    case 'gsd': return 'label-danger';
 	case 'socialmedia': return 'label-info';
-case 'poster': return 'label-danger';
+	case 'poster': return 'label-danger';
 	case 'panel': return 'label-danger';
 	case 'accessibility': return 'label-primary';
+	case 'AI': return 'label-danger';
 	default: return 'label-default';
 	}
     }
@@ -570,16 +572,17 @@ case 'poster': return 'label-danger';
 
     function processBibtex2JSONPubs(jsonResult) {
 	var me = "Begel, Andrew";
+	var me2 = "Andrew Begel";
 	
 	$.each(jsonResult.entries, function(key, val) {
 	    try {
 		if ("author" in val.Fields) {
 		    var authors = val.Fields['author'];
-		    var highlightedMe = authors.replace(me, "\<b\>" + me + "\<\/b\>");
+		    var highlightedMe = authors.replace(me, "\<b\>" + me + "\<\/b\>").replace(me2, "\<b\>" + me2 + "\<\/b\>");
 		    val.Fields['author'] = highlightedMe;
 		} else if ("editor" in val.Fields) {
 		    var authors = val.Fields['editor'];
-		    var highlightedMe = authors.replace(me, "\<b\>" + me + "\<\/b\>");
+		    var highlightedMe = authors.replace(me, "\<b\>" + me + "\<\/b\>").replace(me2, "\<b\>" + me2 + "\<\/b\>");
 		    val.Fields['editor'] = highlightedMe;
 		} else {
 		    val.Fields['author'] = "";
