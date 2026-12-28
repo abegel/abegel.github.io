@@ -1,174 +1,114 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
 
 <head>
+     <meta name="viewport" content="width=device-width, initial-scale=1"/>
      <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
 
      <title>Curriculum Vitae</title>
 
-     <style type="text/css">
+     <style>
+/* ---------- shared ---------- */
+*{box-sizing:border-box;margin:0;padding:0}
+body{color:#222b33;background:#fff}
+a{color:#0b5c73}
+h1,h2,h3{line-height:1.3}
+dl,dt,dd{display:block}
+dd.clear,div.clear{display:none}
+p{margin:0 0 10px}
+ul,ol{margin:0 0 18px 1.4em}
+ol{margin-left:2.6em}
+li{margin:6px 0}
+h2 span,li span{float:right;margin-left:14px;font-weight:400;font-style:italic}
+dd::after,#contact-info::after{content:"";display:block;clear:both}
 
-        * { margin: 0; padding: 0; }
-        @media screen {
-			body { line-height: 24px; 
-				background: url('images/noise.jpg');
-				font-style: normal;
-				font-variant: normal;
-				font-weight: normal;
-				font-size: 16px;
-				font-family: Helvetica, Sans-Serif;
-			}
+/* ---------- screen ---------- */
+@media screen{
+  body{font:16px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-wrap:anywhere}
+  a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+  .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px 14px;z-index:10}
+  .top{border-bottom:3px solid #0b5c73}
+  .bar{max-width:1100px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+  .top ul{display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none;margin:0}
+  .top li{margin:0}.top a{display:inline-block;min-height:24px;color:#222b33;font-weight:600;text-decoration:none}
+  .top a[aria-current]{border-bottom:3px solid #0b5c73}
+  .grid{max-width:1100px;margin:30px auto 60px;padding:0 24px;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:48px;align-items:start}
+  #pic{float:right;width:150px;height:180px;object-fit:cover;border-radius:8px;margin:0 0 12px 20px}
+  h1{font-size:2.2rem;margin-bottom:8px}
+  dt{font-size:1.5rem;font-weight:700;color:#0b5c73;border-bottom:2px solid #d5e7ec;padding-bottom:6px;margin:38px 0 16px;scroll-margin-top:16px}
+  h2{font-size:1.05rem;margin:14px 0 2px}
+  h2.later{font-size:1.25rem;margin-top:30px}
+  h2 span,li span{color:#4d5860;font-size:.9rem}
+  .side{position:sticky;top:20px;font-size:15px;max-height:calc(100vh - 40px);overflow:auto}
+  .side h2{font-size:1rem;margin:0 0 6px}.side ul{list-style:none;margin:0}.side li{margin:0;border-bottom:1px solid #d5e7ec}
+  .side a{display:block;padding:7px 0;text-decoration:none}.side p{margin-top:16px;color:#4d5860;font-size:14px}
+}
+@media screen and (max-width:820px){
+  .grid{grid-template-columns:minmax(0,1fr);gap:20px}
+  .side{order:-1;position:static;max-height:none}
+  .side ul{display:flex;flex-wrap:wrap;gap:0 18px}.side li{border:0}.side p{display:none}
+  #pic{width:96px;height:116px}
+  h2 span,li span{float:none;display:block;margin:0}
+}
 
-			h1 { margin: 0 0 16px 0; padding: 0 0 16px 0; font-size: 42px; font-weight: bold; letter-spacing: -2px; border-bottom: 1px solid #999; }
-        	h2 { font-size: 20px; margin: 0px 0 6px 0; position: relative; }
-			h2.later { margin-top: 30px }
-        	h2 span { position: absolute; bottom: 0; right: 0; font-style: italic; font-family: Georgia, Serif; font-size: 16px; color: #999; font-weight: normal; }
-	        ul { margin: 0 0 32px 17px; }
-			ol { margin: 0 0 32px 17px; }
-			ol li { margin: 10px 0; }
-		
+/* ---------- print ---------- */
+@page{size:letter;margin:0.75in 0.75in 0.8in;@bottom-center{content:"Andrew Begel \2014  Curriculum Vitae \2014  " counter(page) " of " counter(pages);font:9pt Georgia,serif;color:#444}}
+@media print{
+  body{font:10.5pt/1.38 Georgia,"Times New Roman",serif;color:#000}
+  .skip,.top,.side{display:none}
+  a{color:#000;text-decoration:none}
+  #pic{float:right;width:1.1in;height:1.35in;object-fit:cover;margin:0 0 8pt 12pt}
+  h1{font-size:22pt;margin-bottom:4pt}
+  #contact-info{border-bottom:1.5pt solid #000;padding-bottom:6pt}
+  dt{font-size:12pt;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-bottom:.75pt solid #000;padding-bottom:2pt;margin:14pt 0 7pt;break-after:avoid}
+  h2{font-size:10.5pt;margin:6pt 0 1pt}
+  h2:has(+p),h2:has(+ul),h2:has(+ol),h2:has(+table),h2.later{break-after:avoid}
+  h2.later{font-size:11pt;font-style:italic;margin-top:11pt}
+  h2 span,li span{font-size:9.5pt}
+  p{margin-bottom:5pt;orphans:3;widows:3;break-inside:avoid}
+  ul,ol{margin-bottom:8pt}
+  li{margin:3pt 0;break-inside:avoid}
+}
 
-			dt {
-				font-style: italic;
-				font-weight: bold;
-				font-size: 18px;
-				text-align: right;
-				padding: 0 26px 0 0;
-				width: 100px;
-				float: left;
-				height: 100px;
-				border-right: 1px solid #999;
-			}
-	 		dt.education {
-				font-style: italic;
-				font-weight: bold;
-				font-size: 18px;
-				text-align: right;
-				padding: 0 26px 0 0;
-				width: 100px;
-				float: left;
-				height: 350px;
-				border-right: 1px solid #999;
-			}
-			a { color: #999; text-decoration: none; border-bottom: 1px dotted #999; }
-        	a:hover { border-bottom-style: solid; color: black; }
-
-			ul li span {
-				position: absolute;
-				bottom: 0;
-				right: 0;
-				font-style: italic;
-				font-family: Georgia, Serif;
-				font-size: 16px;
-				color: #999;
-				font-weight: normal;
-			}
-		
-			ol li span {
-				position: absolute;
-				bottom: 0;
-				right: 0;
-				font-style: italic;
-				font-family: Georgia, Serif;
-				font-size: 16px;
-				color: #999;
-				font-weight: normal;
-			} 
-			dd { width: 650px; float: right; }
-		}
-
-		@media print {
-			body { line-height: 18px; 
-				font-style: normal;
-				font-variant: normal;
-				font-weight: normal;
-				font-size: 12px;
-				font-family: 'Times New Roman', Times, serif;
-			}
-			h1 { margin: 0 0 16px 0; padding: 0 0 16px 0; font-size: 24px; 
-				 font-weight: bold; letter-spacing: -2px; border-bottom: 1px solid #222; 
-				 font-family: Helvetica, Sans-Serif;}
-        	h2 { font-size: 16px; margin: 0px 0 6px 0; position: relative; font-family: Helvetica, Sans-Serif; }
-			h2.later { margin-top: 30px }
-        	h2 span { position: absolute; bottom: 0; right: 0; font-style: italic; 
-				      font-family: Georgia, Serif; font-size: 12px; color: #222; font-weight: normal; }
-			ul { margin: 0 0 16px 17px; }
-			ol { margin: 0 0 16px 17px; }
-			ol li {	margin: 5px 0; }
-
-			dt {
-				font-style: italic;
-				font-weight: bold;
-				font-size: 16px;
-				text-align: right;
-				padding: 0 26px 0 0;
-				width: 100px;
-				float: left;
-				height: 100px;
-				border-right: 1px solid #222;
-				font-family: Helvetica, Sans-Serif;
-			}
-			a {
-				color: black;
-				text-decoration: none;
-			}
-			a.link {
-				color: black;
-				text-decoration: none;
-			}
-			a.visited {
-				color: black;
-				text-decoration: none;
-			}
-			a.active {
-				color: black;
-				text-decoration: none;
-			}
-			ul li span {
-				position: absolute;
-				bottom: 0;
-				right: 0;
-				font-style: italic;
-				font-family: Georgia, Serif;
-				font-size: 12px;
-				color: #222;
-				font-weight: normal;
-			}
-		
-			ol li span {
-				position: absolute;
-				bottom: 0;
-				right: 0;
-				font-style: italic;
-				font-family: Georgia, Serif;
-				font-size: 12px;
-				color: #222;
-				font-weight: normal;
-			} 
-			dd { width: 650px; float: right; }
-		}
-
-        .clear { clear: both; }
-        #page-wrap { width: 800px; margin: 40px auto 60px; }
-        #pic { float: right; margin: -30px 0 0 0; }
-        	
-		li {
-			position:relative;
-		}
-
-
-
-        p { margin: 0 0 16px 0; }
-        
-
-        
-        dd.clear { float: none; margin: 0; height: 15px; }
-     </style>
+/* ---------- program committees ---------- */
+table.pc{width:100%;border-collapse:collapse;margin:6px 0 10px;text-align:left}
+table.pc th,table.pc td{padding:3px 8px 3px 0;border-bottom:1px solid #d5e7ec;vertical-align:top;text-align:left}
+table.pc .n{text-align:center}
+table.pc .area{font-style:italic;padding-top:10px}
+table.pc thead th,table.pc th[scope=row]{white-space:nowrap;overflow-wrap:normal}
+table.pc td[data-label="When"]{width:30%}
+@media screen{table.pc,.pc-other{font-size:.9rem}table.pc .area{color:#0b5c73}}
+@media screen and (max-width:700px){
+  table.pc thead{position:absolute;left:-9999px}
+  table.pc,table.pc tbody,table.pc tr,table.pc th,table.pc td{display:block;width:auto!important}
+  table.pc tr{border-bottom:1px solid #d5e7ec;padding:6px 0}
+  table.pc th,table.pc td{border:0;padding:0;text-align:left!important}
+  table.pc td::before{content:attr(data-label) ": ";font-weight:600}
+}
+@media print{table.pc,.pc-other{font-size:9pt}table.pc th,table.pc td{border-color:#999;padding:2pt 6pt 2pt 0}table.pc tr{break-inside:avoid}table.pc .area{break-after:avoid}}
+table.pc th[scope=row].long{white-space:normal;max-width:14em}
+table.pc tbody:last-child tr:last-child,table.pc tbody:last-child tr:last-child>*{border-bottom:0!important}
+h2.sub{margin-top:36px}
+h2.sub:first-of-type{margin-top:0}
+h2.sub+ul,h2.sub+table{margin-top:8px}
+@media screen{h2.sub{font-size:1.2rem;color:#0b5c73}}
+@media print{h2.sub{font-size:11pt;margin-top:17pt}h2.sub:first-of-type{margin-top:0}h2.sub+ul,h2.sub+table{margin-top:4pt}}
+/* ---------- advising ---------- */
+ul.cols{list-style:none;margin-left:0;column-gap:24px}
+ul.cols li{break-inside:avoid;margin:0 0 2px}
+ul.c4{column-width:12em}ul.c3{column-width:15em}ul.c2{column-width:21em}
+table.interns td[data-label="When"]{width:auto;white-space:nowrap}
+@media screen{ul.cols{font-size:.93rem}}
+@media print{ul.cols{font-size:9.5pt}ul.c4{columns:4}ul.c3{columns:3}ul.c2{columns:2}}
+</style>
 </head>
 
 <body>
 
-    <div id="page-wrap">
+    <a class="skip" href="#page-wrap">Skip to main content</a>
+<nav class="top" aria-label="Main"><div class="bar"><a href="index.html">Andrew Begel</a><ul><li><a href="index.html">Home</a></li><li><a href="research.html">Research</a></li><li><a href="education.html">Education</a></li><li><a href="https://cmu-variability.github.io">VariAbility Lab</a></li><li><a href="cv.html#publications">Publications</a></li><li><a href="cv.html" aria-current="page">CV</a></li></ul></div></nav>
+<div class="grid">
+<main id="page-wrap">
     
         <img src="images/headshot-2024.jpg" alt="Photo of Andrew" width=256
       height=256 id="pic" />
@@ -193,7 +133,7 @@
         <dl>
             
 			<dd class="clear"></dd>
-			<dt>Summary</dt>
+			<dt id="summary">Summary</dt>
 			<dd>
 				<p>Andrew Begel, a tenured Associate Professor at Carnegie Mellon University, 
 					is known internationally for his pioneering research and leadership on cooperative and 
@@ -211,7 +151,7 @@
 
 				<p>Dr. Begel has been deeply involved in the academic and professional communities, organizing and serving on 
 					program committees for top software engineering conferences co-sponsored by ACM and IEEE. He ran FSE and ICSE's 
-					ACM Student Research Competitions and ICSME's Doctoral Symposium, He has taught nine courses at CMU, two courses at UW, 
+					ACM Student Research Competitions and ICSME's Doctoral Symposium. He has taught nine courses at CMU, two courses at UW, 
 					three courses for autistic community college students, and two online coding camps for autistic youth. 
 					He regularly builds community by organizing workshops on emerging topics. He is an Associate Editor for the 
 					Communications of the ACM Opinions section, and served as an associate editor for 
@@ -225,7 +165,7 @@
 
 			<dd class="clear"></dd>
 			
-			<dt>Honors and Awards</dt>
+			<dt id="honors-and-awards">Honors and Awards</dt>
             <dd>
 				<h2>Best Artifact Award &mdash; ASSETS <span>2022</span></h2>
 				<h2>Lasting Impact Award &mdash; ICER <span>2022</span></h2>
@@ -242,7 +182,7 @@
             
 			<dd class="clear"></dd>
             
-		<dt class="education">Education</dt>
+		<dt class="education" id="education">Education</dt>
 		<dd>
 			<h2>University of California at Berkeley <span>August 1997 &mdash; December 2005</span></h2>
 			<p><strong>Ph.D. in Computer Science</strong><br/>
@@ -263,7 +203,7 @@
 		
             <dd class="clear"></dd>
             
-            <dt>Employment</dt>
+            <dt id="employment">Employment</dt>
             <dd>
 				<h2>Carnegie Mellon University: Associate Professor with Indefinite Tenure <span>August 2022 &mdash; present</span></h2>
                 <p><strong>Tenure Awarded: July 2025</strong></p>
@@ -286,7 +226,7 @@
                 <p><strong>Supervisor:</strong> Michael Spreitzer<br/>
                 	Developed object type system for HTTP-NG protocol supporting independent, anarchic evolution and extension.</p>   
                 
-                <h2>MIT Media Laboratory: Epistemology and Learning group<br />&nbsp;<span>June 1993 &mdash; May 2001</span></h2>
+                <h2>MIT Media Laboratory: Epistemology and Learning group <span>June 1993 &mdash; May 2001</span></h2>
                 <p><strong>Advisor:</strong> <a href="http://media.mit.edu/~mres">Prof. Mitchel Resnick</a></p>
                 	<ul>
                 	<li>Designed, developed, and implemented programming languages for children (various versions of StarLogo, Bongo/Yoyo, LogoBlocks, StarLogoBlocks, and EvoLogo)</li>
@@ -302,14 +242,14 @@
 
             <dd class="clear"></dd>
             
-            <dt>Teaching Experience</dt>
+            <dt id="teaching-experience">Teaching Experience</dt>
 	    <dd>
 		<h2><a href="https://ai-developer-tools.github.io">17-316: AI Tools for Software Development</a> <span>Spring 2027</span></h2>
 		<p><strong>Carnegie Mellon University</strong> Software and Societal Systems Department<br/></p>	
 		<h2><a href="https://cmu-17-356.github.io">17-356: Software Engineering for Startups</a> <span>Spring 2027</span></h2>
 		<p><strong>Carnegie Mellon University</strong> Software and Societal Systems Department<br/></p>
 		<h2><a href="https://cmu-intro-to-accessibility.github.io">17-332/05-332: Introduction to Accessibility and Assistive Technology</a> <span>Fall 2026</span></h2>
-		<p><strong>Carnegie Mellon University</strong> Software and Societal Systems Department and Human-Computer Interaction Insitute<br/></p>
+		<p><strong>Carnegie Mellon University</strong> Software and Societal Systems Department and Human-Computer Interaction Institute<br/></p>
 		<h2><a href="https://cmu-17-356.github.io">17-356: Software Engineering for Startups</a> <span>Spring 2026</span></h2>
 		<p><strong>Carnegie Mellon University</strong> Software and Societal Systems Department<br/></p>
 		<h2>Preparing Autistic Students for the AI Workforce <span>Spring 2026</span></h2>
@@ -372,7 +312,7 @@ Information School<br/></p>
             	<h2>One Day Seminar: TAing EECS Courses <span>August 27, 2004</span></h2>
             	<p><strong>University of California, Berkeley</strong> Fall Orientation and Teaching Conference for Graduate Student Instructors [<a href="gsiworkshop/2004/index.html">html</a>]</p>
 
-            	<h2>One Day Seminar: TAing Quantitative Science Courses<br />&nbsp;<span>January 17, 2002</span></h2>
+            	<h2>One Day Seminar: TAing Quantitative Science Courses <span>January 17, 2002</span></h2>
             	<p><strong>University of California, Berkeley</strong> Spring Orientation and Teaching Conference for Graduate Student Instructors [<a href="gsiworkshop/2002/index.html">html</a>]</p>
 
             	<h2>One Day Seminar: TAing EECS Courses <span>August 24, 2001</span></h2>
@@ -385,7 +325,7 @@ Information School<br/></p>
             
 			<dd class="clear"></dd>
 
-			<dt>Grants</dt>
+			<dt id="grants">Grants</dt>
 			<dd>
 				<h2>National Science Foundation</h2>
 				<ol reversed>
@@ -419,7 +359,7 @@ Information School<br/></p>
 
             <dd class="clear"></dd>
 
-			<dt>Publications</dt>
+			<dt id="publications">Publications</dt>
 			<dd>
 				<h2>Conference Papers</h2>
 			  <ol reversed>
@@ -771,7 +711,7 @@ Information School<br/></p>
 					<li>
 						Andrew Begel, Jan Bosch, and Margaret-Anne Storey. 
 						<b>Social Networking Meets Software Development: Perspectives from GitHub, MSDN, Stack Exchange, and TopCoder.</b> 
-						In <i>IEEE Software</i> (<b>30</b>) 1. pp. 26-28. January 2013. [<a href="https://doi.org/10.1109/MS.2013.13">pdf</a>]
+						In <i>IEEE Software</i> (<b>30</b>) 1. pp. 52-66. January 2013. [<a href="https://doi.org/10.1109/MS.2013.13">pdf</a>]
 					</li>
 					<li>Andrew Begel and <a href="http://www.cs.berkeley.edu/~graham">Susan L. Graham</a>.
 						<b>XGLR &mdash; An Algorithm for Ambiguity in Programming Languages</b>.
@@ -873,7 +813,7 @@ Information School<br/></p>
 					<li>
 						Andrew Begel, Jan Bosch, and Margaret-Anne Storey. 
 						<b>Bridging Software Communities through Social Networking: Special Issue.</b> 
-						<i>IEEE Software</i> (<b>30</b>) 1. pp. 52-66. January 2013. [<a href="https://doi.org/10.1109/MS.2013.3">pdf</a>]
+						<i>IEEE Software</i> (<b>30</b>) 1. pp. 26-28. January 2013. [<a href="https://doi.org/10.1109/MS.2013.3">pdf</a>]
 					</li>					
 				</ol>
 				<h2 class="later">Book Chapters</h2>
@@ -1061,7 +1001,7 @@ Information School<br/></p>
 				
 				<dd class="clear"></dd>
 				
-				<dt>Academic Leadership</dt>
+				<dt id="academic-leadership">Academic Leadership</dt>
 				<dd>
 					<h2>Conferences</h2>
 					<ol reversed>
@@ -1257,122 +1197,35 @@ Information School<br/></p>
 																
             <dd class="clear"></dd>
             
-		<dt>Professional Activities</dt>
+		<dt id="professional-activities">Professional Activities</dt>
 		<dd>
 
-		<h2>Corporate Board Member</h2>
+		<h2 class="sub">Corporate Board Member</h2>
 		<ul>
 			<li><a href="https://www.aspiritech.org">Aspiritech</a> Advisory Board <span>2025 &mdash; present</span></li>
 			<li><a href="https://haape.org">Helping Adults with Autism Perform & Excel (HAAPE)</a> Board of Directors 
 				<span>2024 &mdash; present</span></li>
 		</ul>
 
-		<h2>Professional Association Service Chair</h2>
+		<h2 class="sub">Professional Association Service Chair</h2>
 		<ul>
 			<li>ACM SIGSOFT Digital Learning Chair <span>2025 &mdash; present</span></li>
 		</ul>
 
-		<h2>Journal Associate Editor</h2>
+		<h2 class="sub">Journal Associate Editor</h2>
 		<ul>
 			<li>Communications of the ACM, Opinions Column <span>2026 &mdash; present</span></li>
-			<li>Automated Software Engineering (ASE) <span>2024</span></li>
 			<li>Transactions on Software Engineering (TSE) <span>2017 &mdash; 2020</span></li>
 		</ul>
 			
-		<h2>Conference Program Chair</h2>
-		<ul>
-			<li>ASE Diversity and Inclusion <span>2019, 2022</span></li>
-			<li>CHASE Most Influential Paper <span>2026</span></li>
-			<li>ESEM Industry <span>2023</span></li>
-			<li>FSE Industry <span>2019</span></li>
-			<li>FSE Software Engineering Education Track <span>2027</span></li>
-			<li>FSE Student Research Competition <span>2015</span></li>
-			<li>FSE Diversity and Inclusion <span>2020</span></li>
-			<li>ICPC Research <span>2014</span></li>
-			<li>ICPC Most Influential Paper <span>2024</span></li>
-			<li>ICSE Software Engineering in Society <span>2022</span></li>
-			<li>ICSE Student Research Competition <span>2020</span></li>
-			<li>ICSME Doctoral Consortium <span>2016</span></li>
-			<li>Neurodiversity at Work Research Conference <span>2018 &mdash; 2026</span></li>
-		</ul>
+		<h2 class="sub">Conference Program Chair</h2>
+<table class="pc"><thead><tr><th scope="col">Conference</th><th scope="col">When</th><th scope="col">Tracks</th></tr></thead><tbody><tr><th scope="colgroup" colspan="3" class="area">Software engineering</th></tr><tr><th scope="row">ICSE</th><td data-label="When">2020, 2022</td><td data-label="Tracks">Software Engineering in Society (2022); Student Research Competition (2020)</td></tr><tr><th scope="row">FSE</th><td data-label="When">2015, 2019, 2020, 2027</td><td data-label="Tracks">Software Engineering Education (2027); Diversity and Inclusion (2020); Industry (2019); Student Research Competition (2015)</td></tr><tr><th scope="row">ASE</th><td data-label="When">2019, 2022</td><td data-label="Tracks">Diversity and Inclusion</td></tr><tr><th scope="row">ESEM</th><td data-label="When">2023</td><td data-label="Tracks">Industry</td></tr><tr><th scope="row">ICPC</th><td data-label="When">2014, 2024</td><td data-label="Tracks">Most Influential Paper (2024); Research Papers (2014)</td></tr><tr><th scope="row">ICSME</th><td data-label="When">2016</td><td data-label="Tracks">Doctoral Consortium</td></tr><tr><th scope="row">CHASE</th><td data-label="When">2026</td><td data-label="Tracks">Most Influential Paper</td></tr></tbody><tbody><tr><th scope="colgroup" colspan="3" class="area">Human-computer interaction and accessibility</th></tr><tr><th scope="row" class="long">Neurodiversity at Work Research Conference</th><td data-label="When">2018–2026</td><td data-label="Tracks">Research Papers</td></tr></tbody></table>
 
-		<h2>Program Committees</h2>
-		<ul>
-			<li>ASE <span>2013, 2015, 2017</span></li>
-			<li>ASE AC for Human-Centric Software Engineering <span>2024</span></li>
-			<li>ASE Tool Demos <span>2010, 2015</span></li>
-			<li>ASE Doctoral Symposium <span>2017</span></li>
-			<li>ASSETS <span>2022 &mdash; 2026</span></li>
+		<h2 class="sub">Program Committees</h2>
+<table class="pc"><thead><tr><th scope="col">Conference</th><th scope="col">When</th><th scope="col">Tracks</th></tr></thead><tbody><tr><th scope="colgroup" colspan="3" class="area">Software engineering</th></tr><tr><th scope="row">ICSE</th><td data-label="When">2008, 2009, 2011, 2014, 2015, 2017, 2019, 2021, 2023–2027</td><td data-label="Tracks">AC for Human and Social Aspects of Software Engineering (2027); Research Papers (2015, 2019, 2024–2026); Software Engineering in Society (2023); Student Research Competition (2011, 2019, 2021); Doctoral Consortium (2008, 2014, 2019); Workshops (2017); Research Demos (2009, 2011, 2014)</td></tr><tr><th scope="row">FSE</th><td data-label="When">2011, 2013–2018, 2026</td><td data-label="Tracks">Research Papers (2015, 2017, 2026); New Ideas (2011, 2013, 2018); Workshops (2013, 2016); Visuals and Reflections (2016); Doctoral Symposium (2016); Tool Demos (2014); Student Research Competition (2014)</td></tr><tr><th scope="row">ASE</th><td data-label="When">2010, 2013, 2015, 2017, 2024</td><td data-label="Tracks">AC for Human-Centric Software Engineering (2024); Research Papers (2013, 2015, 2017); Doctoral Symposium (2017); Tool Demos (2010, 2015)</td></tr><tr><th scope="row">MSR</th><td data-label="When">2009–2011, 2014–2016, 2018</td><td data-label="Tracks">Research Papers</td></tr><tr><th scope="row">ESEM</th><td data-label="When">2009–2011, 2013, 2014, 2016, 2017</td><td data-label="Tracks">Research Papers; Posters (2017)</td></tr><tr><th scope="row">ICPC</th><td data-label="When">2012–2017, 2019, 2023</td><td data-label="Tracks">Research Papers</td></tr><tr><th scope="row">ICSME</th><td data-label="When">2015</td><td data-label="Tracks">Research Papers; Tool Demos</td></tr><tr><th scope="row">CHASE</th><td data-label="When">2011–2021</td><td data-label="Tracks">Research Papers</td></tr><tr><th scope="row">ICGSE</th><td data-label="When">2013, 2018</td><td data-label="Tracks">Doctoral Consortium (2018); Research Papers (2013)</td></tr><tr><th scope="row">SANER</th><td data-label="When">2016</td><td data-label="Tracks">Research Papers</td></tr></tbody><tbody><tr><th scope="colgroup" colspan="3" class="area">Human-computer interaction and accessibility</th></tr><tr><th scope="row">ASSETS</th><td data-label="When">2022–2026</td><td data-label="Tracks">Research Papers</td></tr><tr><th scope="row">CHI</th><td data-label="When">2023, 2025, 2026</td><td data-label="Tracks">AC Disability and Aging (2023, 2026); AC Understanding People: Qualitative Methods (2025)</td></tr><tr><th scope="row">CSCW</th><td data-label="When">2019, 2022, 2026</td><td data-label="Tracks">Research Papers (2019, 2026); Doctoral Symposium (2022)</td></tr><tr><th scope="row">ETRA</th><td data-label="When">2018, 2025, 2026</td><td data-label="Tracks">Research Papers (2025, 2026); Doctoral Consortium (2018)</td></tr><tr><th scope="row">VL/HCC</th><td data-label="When">2009, 2010</td><td data-label="Tracks">Doctoral Consortium</td></tr><tr><th scope="row">IUI</th><td data-label="When">2023</td><td data-label="Tracks">Research Papers</td></tr></tbody><tbody><tr><th scope="colgroup" colspan="3" class="area">Computing education</th></tr><tr><th scope="row">ICER</th><td data-label="When">2014–2026</td><td data-label="Tracks">Research Papers</td></tr><tr><th scope="row">CSEE&amp;T</th><td data-label="When">2010, 2011</td><td data-label="Tracks">Research Papers</td></tr><tr><th scope="row">SIGCSE</th><td data-label="When">&ndash;</td><td data-label="Tracks">Research Papers</td></tr></tbody><tbody><tr><th scope="colgroup" colspan="3" class="area">Programming languages</th></tr><tr><th scope="row">OOPSLA</th><td data-label="When">2007, 2008</td><td data-label="Tracks">Research Papers</td></tr><tr><th scope="row">SPLASH</th><td data-label="When">2014</td><td data-label="Tracks">Education</td></tr></tbody></table>
+<p class="pc-other"><b>Workshops and other venues:</b> Context in Software Development 2014–2015; Crowdsourcing in Software Engineering 2014–2015; Eye Movements in Programming 2015, 2023–2026; HAoSE 2010, 2011; Large Scale Agile Development 2018; LIVE 2013; PLATEAU 2014–2015; RSSE 2012; SCGSE 2015; SEmotion 2016–2021; SSE 2011, 2014–2015; STC 2009, 2010; SUITE 2009–2011; Web2SE 2010, 2011.</p>
 
-			<li>CHI AC Disability and Aging<span>2023, 2026</span></li>
-			<li>CHI AC Understanding People: Qualitative Methods <span>2025</span></li>
-
-			<li>CSEE&amp;T <span>2010, 2011</span></li>
-
-			<li>CSCW <span>2019, 2026</span></li>
-			<li>CSCW Doctoral Symposium <span>2022</span></li>
-
-			<li>ESEM <span>2009 &mdash; 2011, 2013, 2014, 2016, 2017</span></li>
-			<li>ESEM Posters<span>2017</span></li>
-
-			<li>ETRA Doctoral Consortium <span>2018</span></li>
-
-			<li>FSE <span>2015, 2017, 2026</span></li>
-			<li>FSE New Ideas <span>2011, 2013, 2018</span></li>
-			<li>FSE Workshops <span>2013, 2016</span></li>
-			<li>FSE Tool Demos <span>2014</span></li>
-			<li>FSE Visuals and Reflections <span>2016</span></li>
-			<li>FSE Student Research Competition <span>2014</span></li>
-			<li>FSE Doctoral Symposium <span>2016</span></li>
-
-			<li>ICER <span>2014 &mdash; 2026</span></li>
-
-			<li>ICGSE <span>2013</span></li>
-			<li>ICGSE Doctoral Consortium <span>2018</span></li>
-
-			<li>ICPC <span>2012 &mdash; 2017, 2019, 2023</span></li>
-
-			<li>ICSE <span>2015, 2019, 2024 &mdash; 2026</span></li>
-			<li>ICSE AC for Human and Social Aspects of Software Engineering <span>2027</span></li>
-			<li>ICSE Research Demos <span>2009, 2011, 2014</span></li>
-			<li>ICSE Student Research Competition <span>2011, 2019, 2021</span></li>
-			<li>ICSE Software Engineering in Society <span>2023</span></li>
-			<li>ICSE Workshops <span>2017</span></li>
-			<li>ICSE Doctoral Consortium <span>2008, 2014, 2019</span></li>
-			
-			<li>ICSME <span>2015</span></li>
-			<li>ICSME Tool Demos <span>2015</span></li>
-
-			<li>IUI <span>2023</span></li>
-			<li>MSR<span>2009 &mdash; 2011, 2014 &mdash; 2016, 2018</span></li>
-			
-			<li>OOPSLA<span>2007, 2008</span></li>
-			
-			<li>SIGCSE <span></span></li>
-			
-			<li>SPLASH Education <span>2014</span></li>
-			
-			<li>VL/HCC Doctoral Consortium <span>2009, 2010</span></li>
-			<li>CHASE <span>2011 &mdash; 2021</span></li>
-			<li>Web2SE <span>2010, 2011</span></li>
-
-			<li>SANER <span>2016</span></li>
-			<li>STC<span>2009, 2010</span></li>
-			<li>SUITE<span>2009 &mdash; 2011</span></li>
-			<li>HAoSE<span>2010, 2011</span></li>
-			<li>SSE<span>2011, 2014 &mdash; 2015</span></li>
-			<li>Context in Software Development <span>2014 &mdash; 2015</span></li>
-			<li>Crowdsourcing in Software Engineering <span>2014 &mdash; 2015</span></li>
-			<li>Eye Movements in Programming <span>2015, 2023 &mdash; 2026</span></li>
-			<li>LIVE <span>2013</span></li>
-			<li>PLATEAU <span>2014 &mdash; 2015</span></li>
-			<li>RSSE <span>2012</span></li>
-			<li>SCGSE <span>2015</span></li>
-			<li>SEmotion <span>2016 &mdash; 2021</span></li>
-			<li>Large Scale Agile Development <span>2018</span></li>
-		</ul>
-
-		<h2>Conference and Journal Reviewing</h2>
+		<h2 class="sub">Conference and Journal Reviewing</h2>
 		<ul>
 			<li><b>Software Engineering</b>: OOPSLA, MSR, CHASE, ESEM, TOSEM, STC, SUITE, CACM, IEEE Software, Multicore, HAoSE,
 				ASE, Software Quality Journal, JESE, Systems and Software, RSSE, WCRE Industry Track, SPE</li>
@@ -1382,10 +1235,11 @@ Information School<br/></p>
 			<li><b>Systems</b>: SIGCOMM, SC, CCR, TPDS, COMNET</li>
 		</ul>
 
-		<h2>Professional Societies</h2>
+		<h2 class="sub">Professional Societies</h2>
 		<ul>
-			<li>ACM Distinguished Member<span>1997 &mdash; present</span></li>
-			<li>ACM SIGSOFT Committee to Aid Reporting on Discrimination and Harrassment Policy Violations (CARES)<span>2022 &mdash; present</span></li>
+			<li>ACM Distinguished Member<span>2019 &mdash; present</span></li>
+			<li>ACM<span>1997 &mdash; present</span></li>
+			<li>ACM SIGSOFT Committee to Aid Reporting on Discrimination and Harassment Policy Violations (CARES)<span>2022 &mdash; present</span></li>
 			<li>IEEE<span>2008 &mdash; present</span></li>
 		</ul>
 		</dd>
@@ -1395,211 +1249,31 @@ Information School<br/></p>
 		<dd class="clear"></dd>
 
 		
-		<dt>Advising</dt>
+		<dt id="advising">Advising</dt>
 		<dd>
-			<h2>PhD Researchers (at CMU)</h2>
-			<ul>
-				<li>Gabrielle Ohlson <span>2022 &mdash; present</span></li>
-				<li>JiWoong Jang <span>2022 &mdash; present</span></li>
-				<li>Kaia Newman <span>2023 &mdash; present</span></li>
-				<li>Eryn Ma <span>2024 &mdash; present</span></li>
-				<li>Ren Butler <span>2024 &mdash; present</span></li>
-			</ul>
+			<h2 class="sub">PhD Researchers (at CMU)</h2>
+<ul><li>Ren Butler <span>2024 &mdash; present</span></li><li>JiWoong Jang <span>2022 &mdash; present</span></li><li>Eryn Ma <span>2024 &mdash; 2026</span></li><li>Kaia Newman <span>2023 &mdash; present</span></li><li>Gabrielle Ohlson <span>2022 &mdash; present</span></li></ul>
 
-			<h2>PhD Researchers (elsewhere)</h2>
-			<ul>
-				<li>Jule Jensen (University of Bremen) <span>2026 &mdash; present</span></li>
-				<li>Reagan Keeney (U Mass Amherst) <span>2025 &mdash; present</span></li>
-				<li>Dr. Maulishree Pandey (University of Michigan) <span>2023</span></li>
-				<li>Dr. Naba Rizvi (University of California, San Diego) <span>2021 &mdash; 2025</span></li>
-				<li>Dr. Valeria Borsotti (University of Copenhagen)<span>2022 &mdash; 2024</span></li>
-			</ul>
+			<h2 class="sub">PhD Researchers (elsewhere)</h2>
+<ul><li>Dr. Valeria Borsotti (University of Copenhagen)<span>2022 &mdash; 2024</span></li><li>Jule Jensen (University of Bremen) <span>2026 &mdash; present</span></li><li>Reagan Keeney (U Mass Amherst) <span>2025 &mdash; present</span></li><li>Dr. Maulishree Pandey (University of Michigan) <span>2023</span></li><li>Dr. Naba Rizvi (University of California, San Diego) <span>2021 &mdash; 2025</span></li></ul>
 
-			<h2>Master's Researchers (at CMU)</h2>
-			<ul>
-				<li>Irene Choi (III, MHCI)</li>
-				<li>Qiaoqiao Ma (METALS)</li>
-				<li>Sri Lakshmi Pakhala (MIII)</li>
-				<li>Rebecca Jiang (MHCI)</li>
-				<li>Siyun Wen (MHCI)</li>
-				<li>Apolline Tardy (Rhetoric)</li>
-				<li>Mingzhe (Vera) Li (MHCI)</li>
-				<li>Manvi Gupta (MHCI)</li>
-				<li>Wenxin (Wendy) Ju (MHCI)</li>
-				<li>Jinjin Du (INI)</li>
-				<li>Qiaoqiao Ma (METALS)</li>
-				<li>Yi (Eric) Hu (INI)</li>
-			</ul>
+			<h2 class="sub">Master's Researchers (at CMU)</h2>
+<ul class="cols c3"><li>Irene Choi (III, MHCI)</li><li>Qiaoqiao Ma (METALS)</li><li>Sri Lakshmi Pakhala (MIII)</li><li>Rebecca Jiang (MHCI)</li><li>Siyun Wen (MHCI)</li><li>Apolline Tardy (Rhetoric)</li><li>Mingzhe (Vera) Li (MHCI)</li><li>Manvi Gupta (MHCI)</li><li>Wenxin (Wendy) Ju (MHCI)</li><li>Jinjin Du (INI)</li><li>Yi (Eric) Hu (INI)</li></ul>
 
-			<h2>Undergraduate Researchers (at CMU)</h2>
-			<ul>
-				<li>Gabriel Aguirre</li>
-				<li>Ireoluwa Alarape</li>
-				<li>Emily Amspoker</li>
-				<li>Baramee (Bing) Bhakdibhumi</li>
-				<li>Wunwan Boonsitanara</li>
-				<li>Adam Bournes</li>
-				<li>Alanna Cao</li>
-				<li>Saanika Chauk</li>
-				<li>Won (Irene) Choi</li>
-				<li>Emma Enkhbold</li>
-				<li>Michelle Feng</li>
-				<li>Erica Fu</li>
-				<li>Aditya Ganesh</li>
-				<li>Justin Hsieh</li>
-				<li>Hermosa Huang</li>
-				<li>Leslie Huh</li>
-				<li>Chen Hwang</li>
-				<li>Parishi Jain</li>
-				<li>Sanjana Kadiyala</li>
-				<li>Sonya Karnataki</li>
-				<li>Janise Kim</li>
-				<li>Chris Lee</li>
-				<li>Joseph Lee</li>
-				<li>Meixuan (Lucy) Li</li>
-				<li>Isabella Lin</li>
-				<li>Jiachen Liu</li>
-				<li>Julia Liu</li>
-				<li>Michael Liu</li>
-				<li>Yihan (Hanna) Luo</li>
-				<li>Kajal Mehta</li>
-				<li>Adrian Munoz</li>
-				<li>Sidney Ozcan</li>
-				<li>Veronica Pimenova</li>
-				<li>Dhruva Reddy</li>
-				<li>Luciana Requena</li>
-				<li>Sofia Reyes Franco</li>
-				<li>Jiayang (Jasmine) Shi</li>
-				<li>Akeil Smith</li>
-				<li>Isha Swaminathan</li>
-				<li>Octavius Tan</li>
-				<li>An Tang</li>
-				<li>Meghana Tera</li>
-				<li>Christine Truong</li>
-				<li>Yiyao Wang</li>
-				<li>Zimeng (Ayla) Wang</li>
-				<li>Raymond Welgosh</li>
-				<li>Allison Xia</li>
-				<li>Dylan Yang</li>
-				<li>Zhiheng (Andy) Ye</li>
-				<li>Platt Yoon</li>
-				<li>Emily Yu</li>
-				<li>Yiqun (Melody) Zhang</li>
-				<li>Adrien Zhuang</li>
-				<li>Wenjun (Connie) Zhou</li>
-				<li>Alex Zhu</li>
-				<li>Amanda Zhu</li>
-				<li>Justin Zou</li>
-			</ul>
+			<h2 class="sub">Undergraduate Researchers (at CMU)</h2>
+<ul class="cols c4"><li>Gabriel Aguirre</li><li>Ireoluwa Alarape</li><li>Emily Amspoker</li><li>Baramee (Bing) Bhakdibhumi</li><li>Wunwan Boonsitanara</li><li>Adam Bournes</li><li>Alanna Cao</li><li>Saanika Chauk</li><li>Won (Irene) Choi</li><li>Emma Enkhbold</li><li>Michelle Feng</li><li>Erica Fu</li><li>Aditya Ganesh</li><li>Justin Hsieh</li><li>Hermosa Huang</li><li>Leslie Huh</li><li>Chen Hwang</li><li>Parishi Jain</li><li>Sanjana Kadiyala</li><li>Sonya Karnataki</li><li>Janise Kim</li><li>Chris Lee</li><li>Joseph Lee</li><li>Meixuan (Lucy) Li</li><li>Isabella Lin</li><li>Jiachen Liu</li><li>Julia Liu</li><li>Michael Liu</li><li>Yihan (Hanna) Luo</li><li>Kajal Mehta</li><li>Adrian Munoz</li><li>Sidney Ozcan</li><li>Veronica Pimenova</li><li>Dhruva Reddy</li><li>Luciana Requena</li><li>Sofia Reyes Franco</li><li>Jiayang (Jasmine) Shi</li><li>Akeil Smith</li><li>Isha Swaminathan</li><li>Octavius Tan</li><li>An Tang</li><li>Meghana Tera</li><li>Christine Truong</li><li>Yiyao Wang</li><li>Zimeng (Ayla) Wang</li><li>Raymond Welgosh</li><li>Allison Xia</li><li>Dylan Yang</li><li>Zhiheng (Andy) Ye</li><li>Platt Yoon</li><li>Emily Yu</li><li>Yiqun (Melody) Zhang</li><li>Adrien Zhuang</li><li>Wenjun (Connie) Zhou</li><li>Alex Zhu</li><li>Amanda Zhu</li><li>Justin Zou</li></ul>
 
-			<h2>Undergraduate Researchers (elsewhere)</h2>
-			<ul>
-				<li>Tammy Pham (Smith College)</li>
-				<li>Marie Shvakel (U Mass Amherst)</li>
-				<li>Miriam Brody (Pomona College)</li>
-				<li>Mia Yancey (Clemson U)</Li>
-				<li>Zachary Miller (U Pittsburgh)</li>
-				<li>Juno Bartsch (Haverford)</li>
-				<li>Veronica Lin (Wellesley)</li>
-				<li>Christina Trice-Arts (UMD College Park)</li>
-			</ul>
+			<h2 class="sub">Undergraduate Researchers (elsewhere)</h2>
+<ul class="cols c2"><li>Tammy Pham (Smith College)</li><li>Marie Shvakel (U Mass Amherst)</li><li>Miriam Brody (Pomona College)</li><li>Mia Yancey (Clemson U)</li><li>Zachary Miller (U Pittsburgh)</li><li>Juno Bartsch (Haverford)</li><li>Veronica Lin (Wellesley)</li><li>Christina Trice-Arts (UMD College Park)</li></ul>
 
-			<h2>Graduate Interns (at Microsoft Research) <span>2006 &mdash; 2021</span></h2>
-			<ul>
-				<li>Dr. Maulishree Pandey, University of Michigan, School of Information. Now at Google.<span>Summer 2021</span></li>
-				<li>Prof. Shakiba Davari, Virginia Tech. Now a professor at Kennesaw State University. <span>Summer 2021</span></li>
-				<li>Prof. Venkatesh Potluri, University of Washington, Seattle. Now a professor at University of Michigan, School of Information.<span>Summer 2020</span></li>
-				<li>Dr. Jazette Johnson, University of California, Irvine. Now a postdoc at University of Washington.<span>Summer 2020</span></li>
-				<li>Dr. Naba Rizvi, University of California, San Diego. Now on the job market!<span>Summer 2020</span></li>
-				<li>Prof. David Widder, Carnegie Mellon University. Now a professor at University of Texas at Austin.<span>Spring 2020</span></li>
-				<li>Prof. Annuska Zolyomi, University of Washington. Now a professor at University of Washington, Bothell.<span>Winter 2019</span></li>
-				<li>Prof. Grant Williams, Lousiana State University. Now a professor at Washington State University, Vancouver.<span>Summer 2018</span></li>
-				<li>Prof. Michael Hilton, Oregon State University. Now a professor at Carnegie Mellon University.<span>Summer 2017</span></li>
-				<li>Dr. Sarah D'Angelo, Northwestern University. Now at Google.<span>Summer 2016</span></li>
-				<li>Dr. Hana Vrzakova, University of Eastern Finland. Now an Academy Research Fellow Docent at University of Eastern Finland.<span>Summer 2015</span></li>
-				<li>Dr. Nicolas Bettenburg, Queen's University. Now Founder of KUY.io. <span>Summer 2012</span></li>
-				<li>Dr. Anja Guzzi, Technical University of Delft.<span>Summer 2011</span></li>
-				<li>Prof. Alicia Grubb, University of Toronto. Now a professor at Smith College.<span>Summer 2010</span></li>
-				<li>Dr. Khoo Yit Phang, University of Maryland, College Park. Now at Mathworks.<span>Summer 2009</span></li>
-				<li>Prof. Libby Hemphill, University of Michigan. Now a professor at University of Michigan, School of Information.<span>Summer 2008</span></li>
-				<li>Prof. Reid Holmes, University of Calgary. Now a professor at University of British Columbia.<span>Fall 2007</span></li>
-				<li>Dr. Christopher Poile, Waterloo University. Now at Mattermost.<span>Summer 2007</span></li>
-				<li>Prof. Lucas Layman, North Carolina State University. Now a professor at University of North Carolina, Wilmington.<span>Summer 2007</span></li>
-			</ul>
+			<h2 class="sub">Graduate Interns (at Microsoft Research) <span>2006 &mdash; 2021</span></h2>
+<table class="pc interns"><thead><tr><th scope="col">Intern</th><th scope="col">University then</th><th scope="col">Now</th><th scope="col">When</th></tr></thead><tbody><tr><th scope="row">Dr. Maulishree Pandey</th><td data-label="University then">University of Michigan, School of Information</td><td data-label="Now">Google</td><td data-label="When">Summer 2021</td></tr><tr><th scope="row">Prof. Shakiba Davari</th><td data-label="University then">Virginia Tech</td><td data-label="Now">Professor at Kennesaw State University</td><td data-label="When">Summer 2021</td></tr><tr><th scope="row">Prof. Venkatesh Potluri</th><td data-label="University then">University of Washington, Seattle</td><td data-label="Now">Professor at University of Michigan, School of Information</td><td data-label="When">Summer 2020</td></tr><tr><th scope="row">Dr. Jazette Johnson</th><td data-label="University then">University of California, Irvine</td><td data-label="Now">Postdoc at University of Washington</td><td data-label="When">Summer 2020</td></tr><tr><th scope="row">Dr. Naba Rizvi</th><td data-label="University then">University of California, San Diego</td><td data-label="Now">Postdoc at Honda Research</td><td data-label="When">Summer 2020</td></tr><tr><th scope="row">Prof. David Widder</th><td data-label="University then">Carnegie Mellon University</td><td data-label="Now">Professor at University of Texas at Austin</td><td data-label="When">Spring 2020</td></tr><tr><th scope="row">Prof. Annuska Zolyomi</th><td data-label="University then">University of Washington</td><td data-label="Now">Professor at University of Washington, Bothell</td><td data-label="When">Winter 2019</td></tr><tr><th scope="row">Prof. Grant Williams</th><td data-label="University then">Louisiana State University</td><td data-label="Now">Professor at Washington State University, Vancouver</td><td data-label="When">Summer 2018</td></tr><tr><th scope="row">Prof. Michael Hilton</th><td data-label="University then">Oregon State University</td><td data-label="Now">Professor at Carnegie Mellon University</td><td data-label="When">Summer 2017</td></tr><tr><th scope="row">Dr. Sarah D'Angelo</th><td data-label="University then">Northwestern University</td><td data-label="Now">Google</td><td data-label="When">Summer 2016</td></tr><tr><th scope="row">Dr. Hana Vrzakova</th><td data-label="University then">University of Eastern Finland</td><td data-label="Now">Academy Research Fellow Docent at University of Eastern Finland</td><td data-label="When">Summer 2015</td></tr><tr><th scope="row">Dr. Nicolas Bettenburg</th><td data-label="University then">Queen's University</td><td data-label="Now">Founder of KUY.io</td><td data-label="When">Summer 2012</td></tr><tr><th scope="row">Dr. Anja Guzzi</th><td data-label="University then">Technical University of Delft</td><td data-label="Now">&ndash;</td><td data-label="When">Summer 2011</td></tr><tr><th scope="row">Prof. Alicia Grubb</th><td data-label="University then">University of Toronto</td><td data-label="Now">Professor at Smith College</td><td data-label="When">Summer 2010</td></tr><tr><th scope="row">Dr. Khoo Yit Phang</th><td data-label="University then">University of Maryland, College Park</td><td data-label="Now">Mathworks</td><td data-label="When">Summer 2009</td></tr><tr><th scope="row">Prof. Libby Hemphill</th><td data-label="University then">University of Michigan</td><td data-label="Now">Professor at University of Michigan, School of Information</td><td data-label="When">Summer 2008</td></tr><tr><th scope="row">Prof. Reid Holmes</th><td data-label="University then">University of Calgary</td><td data-label="Now">Professor at University of British Columbia</td><td data-label="When">Fall 2007</td></tr><tr><th scope="row">Dr. Christopher Poile</th><td data-label="University then">Waterloo University</td><td data-label="Now">Mattermost</td><td data-label="When">Summer 2007</td></tr><tr><th scope="row">Prof. Lucas Layman</th><td data-label="University then">North Carolina State University</td><td data-label="Now">Professor at University of North Carolina, Wilmington</td><td data-label="When">Summer 2007</td></tr></tbody></table>
 		
-			<h2>Undergraduate Researchers (at Berkeley)<span>1997 &mdash; 2005</span></h2>
-			<ul>
-				<li>Dmitriy Ayrapetov, XML Parsing</li>
-				<li>Brian Chin, Blender Parser Generator</li>
-				<li>John Firebaugh, Blender Parser Generator Bootstrapping</li>
-				<li>Sean Howarth, Control Flow Analysis</li>
-				<li>Duy Lam, Cobol Parsing</li>
-				<li>Tim Lee, OpenGL-based Parse Graph Viewer</li>
-				<li>John Jordan, Shorthand Editing in Eclipse</li>
-				<li>Prof. Stephen McCamant, C Parsing and Semantic Analysis</li>
-				<li>John Nguyen, Control Flow Graph Generator</li>
-				<li>Gruia Pitigoi-Aron, Pretty Printing</li>
-				<li>Jeremy Schiff, Windows port of Harmonia, Blender Code Gen Validation</li>
-				<li>Alan Shieh, XML Serialization</li>
-				<li>Stan Sprogis, Profiling Harmonia, Speech Recognition in Eclipse</li>
-				<li>Michael Toomim, Harmonia-mode, CodeLink</li>
-				<li>Erwin Vedar, VisGraph Name Resolution</li>
-				<li>Tom Wang, Blender Parser Generator v2, VisGraph Type Checking</li>
-			</ul>
+			<h2 class="sub">Undergraduate Researchers (at Berkeley)<span>1997 &mdash; 2005</span></h2>
+<ul class="cols c2"><li>Dmitriy Ayrapetov, XML Parsing</li><li>Brian Chin, Blender Parser Generator</li><li>John Firebaugh, Blender Parser Generator Bootstrapping</li><li>Sean Howarth, Control Flow Analysis</li><li>Duy Lam, Cobol Parsing</li><li>Tim Lee, OpenGL-based Parse Graph Viewer</li><li>John Jordan, Shorthand Editing in Eclipse</li><li>Prof. Stephen McCamant, C Parsing and Semantic Analysis</li><li>John Nguyen, Control Flow Graph Generator</li><li>Gruia Pitigoi-Aron, Pretty Printing</li><li>Jeremy Schiff, Windows port of Harmonia, Blender Code Gen Validation</li><li>Alan Shieh, XML Serialization</li><li>Stan Sprogis, Profiling Harmonia, Speech Recognition in Eclipse</li><li>Michael Toomim, Harmonia-mode, CodeLink</li><li>Erwin Vedar, VisGraph Name Resolution</li><li>Tom Wang, Blender Parser Generator v2, VisGraph Type Checking</li></ul>
 
-			<h2>Undergraduate Researchers (at MIT)<span>1995 &mdash; 2005</span></h2>
-			<ul>
-				<li>Bryan Arbuszewski</li>
-				<li>Marios Assiotis</li>
-				<li>David Blau</li>
-				<li>Michael Bolin</li>
-				<li>Priscilla del Castillo</li>
-				<li>Lauren Clement</li>
-				<li>Robert Crowell</li>
-				<li>Casey Dugan</li>
-				<li>Adam Eames</li>
-				<li>Naomi Eckmann</li>
-				<li>Carlos Encalada</li>
-				<li>David Feinberg</li>
-				<li>Amy Feinup</li>
-				<li>David Garcia</li>
-				<li>Tim Garnett</li>
-				<li>Lawrie Gibson</li>
-				<li>Max Goldman</li>
-				<li>David Greenspan</li>
-				<li>Yee Chia Hui</li>
-				<li>Julie Kane</li>
-				<li>Ilya Kaplun</li>
-				<li>William Jacobs</li>
-				<li>Molly Jones</li>
-				<li>Xu Lanyue</li>
-				<li>Mike Lin</li>
-				<li>Monica Linden</li>
-				<li>Sisi Liu</li>
-				<li>Michael Mandel</li>
-				<li>Micael Matczynski</li>
-				<li>Austin McNurlen</li>
-				<li>Corey McCaffrey</li>
-				<li>Jeff Mellen</li>
-				<li>Chin Sze Mein</li>
-				<li>Carlos Mochon</li>
-				<li>Matthew Notowidigdo</li>
-				<li>Sebastian Ortiz</li>
-				<li>Max Planck</li>
-				<li>Adam Rose</li>
-				<li>Brianna Satinoff</li>
-				<li>Victoria Shu</li>
-				<li>W. Sun</li>
-				<li>Bill Thies</li>
-				<li>Anson Tsai</li>
-				<li>Peter Vanbuskirk</li>
-				<li>Narayansamy Viknashvaran</li>
-				<li>Daniel Wendel</li>
-				<li>Han Xu</li>
-				<li>Alice Yang</li>
-				<li>Russell Zahniser</li>
-			<ul>
-		</dd>
+			<h2 class="sub">Undergraduate Researchers (at MIT)<span>1995 &mdash; 2005</span></h2>
+<ul class="cols c4"><li>Bryan Arbuszewski</li><li>Marios Assiotis</li><li>David Blau</li><li>Michael Bolin</li><li>Priscilla del Castillo</li><li>Lauren Clement</li><li>Robert Crowell</li><li>Casey Dugan</li><li>Adam Eames</li><li>Naomi Eckmann</li><li>Carlos Encalada</li><li>David Feinberg</li><li>Amy Feinup</li><li>David Garcia</li><li>Tim Garnett</li><li>Lawrie Gibson</li><li>Max Goldman</li><li>David Greenspan</li><li>Yee Chia Hui</li><li>Julie Kane</li><li>Ilya Kaplun</li><li>William Jacobs</li><li>Molly Jones</li><li>Xu Lanyue</li><li>Mike Lin</li><li>Monica Linden</li><li>Sisi Liu</li><li>Michael Mandel</li><li>Micael Matczynski</li><li>Austin McNurlen</li><li>Corey McCaffrey</li><li>Jeff Mellen</li><li>Chin Sze Mein</li><li>Carlos Mochon</li><li>Matthew Notowidigdo</li><li>Sebastian Ortiz</li><li>Max Planck</li><li>Adam Rose</li><li>Brianna Satinoff</li><li>Victoria Shu</li><li>W. Sun</li><li>Bill Thies</li><li>Anson Tsai</li><li>Peter Vanbuskirk</li><li>Narayansamy Viknashvaran</li><li>Daniel Wendel</li><li>Han Xu</li><li>Alice Yang</li><li>Russell Zahniser</li></ul></dd>
 			
 			
 
@@ -1607,7 +1281,9 @@ Information School<br/></p>
         
         <div class="clear"></div>
     
-    </div>
+    </main>
+<nav class="side" aria-label="CV sections"><h2>On this page</h2><ul><li><a href="#summary">Summary</a></li><li><a href="#honors-and-awards">Honors and Awards</a></li><li><a href="#education">Education</a></li><li><a href="#employment">Employment</a></li><li><a href="#teaching-experience">Teaching Experience</a></li><li><a href="#grants">Grants</a></li><li><a href="#publications">Publications</a></li><li><a href="#academic-leadership">Academic Leadership</a></li><li><a href="#professional-activities">Professional Activities</a></li><li><a href="#advising">Advising</a></li></ul><p>To print or save a PDF, use your browser’s Print command.</p></nav>
+</div>
 
 </body>
 
